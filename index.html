@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d1b">
+  <title>FocusFlow Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">✦</span> FocusFlow<span class="brand-pro">PRO</span></a>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="nav">
+        <button class="nav-link active" data-view="dashboard"><span>▦</span> Overview</button>
+        <button class="nav-link" data-view="tasks"><span>☷</span> My tasks</button>
+        <button class="nav-link" data-view="focus"><span>◷</span> Focus room</button>
+        <button class="nav-link" data-view="analytics"><span>▥</span> Analytics</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-profile"><div class="avatar">S</div><div><strong>My workspace</strong><small>Personal account</small></div></div>
+        <p class="sidebar-note">Make today count.<br><span>One task at a time.</span></p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand">✦ FocusFlow <span>PRO</span></div>
+        <div class="date-label" id="todayLabel">YOUR PRODUCTIVITY SPACE</div>
+        <div class="top-actions"><span class="status-dot"></span><span>All changes saved locally</span></div>
+      </header>
+
+      <section class="view active" id="dashboardView">
+        <div class="welcome-row">
+          <div><p class="eyebrow">YOUR PERSONAL COMMAND CENTER</p><h1>Make space for <span>great work.</span></h1><p class="subheading">Plan intentionally. Focus deeply. Celebrate progress.</p></div>
+          <button class="primary-btn" id="openAddTask">＋ New task</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total tasks</span><span class="stat-icon violet">☷</span></div><strong id="totalCount">0</strong><small>Tasks in your workspace</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon green">✓</span></div><strong id="completedCount">0</strong><small>Little wins add up</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Pending</span><span class="stat-icon blue">◷</span></div><strong id="pendingCount">0</strong><small>Ready for your attention</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Completion</span><span class="stat-icon pink">↗</span></div><strong id="completionRate">0%</strong><small>Your overall progress</small></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel task-panel">
+            <div class="panel-heading"><div><p class="eyebrow">STAY ON TRACK</p><h2>Today's tasks</h2></div><button class="text-btn" data-go="tasks">View all →</button></div>
+            <div id="dashboardTasks" class="task-list"></div>
+          </section>
+          <section class="panel focus-panel">
+            <p class="eyebrow">DEEP WORK MODE</p><h2>Protect your focus.</h2><p class="muted">Give one important thing your full attention. Your next breakthrough starts with one focused session.</p>
+            <div class="focus-orb"><div><strong id="miniTimer">25:00</strong><small>MINUTES</small></div></div>
+            <button class="primary-btn full-btn" data-go="focus">Enter focus room</button>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="tasksView">
+        <div class="page-heading"><div><p class="eyebrow">YOUR WORK, ORGANIZED</p><h1>My tasks</h1><p class="subheading">Capture it. Prioritize it. Get it done.</p></div><button class="primary-btn" id="openAddTask2">＋ Add a task</button></div>
+        <section class="panel">
+          <div class="task-toolbar"><input id="searchInput" class="search-input" type="search" placeholder="Search tasks..."><select id="filterSelect" class="select-input"><option value="all">All tasks</option><option value="pending">Pending</option><option value="completed">Completed</option></select></div>
+          <div id="allTasks" class="task-list"></div>
+        </section>
+      </section>
+
+      <section class="view" id="focusView">
+        <div class="page-heading"><div><p class="eyebrow">LESS DISTRACTION, MORE MOMENTUM</p><h1>Focus room</h1><p class="subheading">A little focused effort goes a long way.</p></div></div>
+        <section class="panel timer-panel">
+          <p class="eyebrow">POMODORO TIMER</p><h2 id="timerMode">Time to focus</h2>
+          <div class="timer-ring"><div><strong id="timerDisplay">25:00</strong><small>STAY PRESENT</small></div></div>
+          <div class="timer-controls"><button class="primary-btn" id="startTimer">Start focus</button><button class="secondary-btn" id="resetTimer">Reset</button></div>
+          <div class="timer-presets"><button class="preset active" data-minutes="25">Focus · 25 min</button><button class="preset" data-minutes="5">Short break · 5 min</button><button class="preset" data-minutes="15">Long break · 15 min</button></div>
+        </section>
+      </section>
+
+      <section class="view" id="analyticsView">
+        <div class="page-heading"><div><p class="eyebrow">NOTICE YOUR PROGRESS</p><h1>Your analytics</h1><p class="subheading">Every completed task is evidence of your effort.</p></div></div>
+        <div class="stats-grid analytics-stats">
+          <article class="stat-card"><span>All-time tasks</span><strong id="analyticsTotal">0</strong></article>
+          <article class="stat-card"><span>Completed tasks</span><strong id="analyticsCompleted">0</strong></article>
+          <article class="stat-card"><span>Still in progress</span><strong id="analyticsPending">0</strong></article>
+        </div>
+        <section class="panel progress-panel"><div class="panel-heading"><div><p class="eyebrow">YOUR MOMENTUM</p><h2>Completion progress</h2></div><strong id="analyticsRate">0%</strong></div><div class="progress-track"><div id="progressBar"></div></div><p class="muted" id="progressMessage">Your journey starts with one task.</p></section>
+      </section>
+
+      <footer>FOCUSFLOW PRO <span>•</span> BUILT FOR YOUR NEXT LEVEL</footer>
+    </main>
+  </div>
+
+  <dialog id="taskDialog" class="task-dialog">
+    <form id="taskForm">
+      <div class="dialog-heading"><div><p class="eyebrow">MAKE IT HAPPEN</p><h2 id="dialogTitle">Create a task</h2></div><button type="button" class="close-btn" id="closeDialog" aria-label="Close">×</button></div>
+      <label for="taskTitle">Task name</label><input id="taskTitle" maxlength="100" required placeholder="e.g. Practice DSA for 45 minutes">
+      <div class="form-row"><div><label for="taskPriority">Priority</label><select id="taskPriority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select></div><div><label for="taskDue">Due date</label><input id="taskDue" type="date"></div></div>
+      <label for="taskCategory">Category</label><select id="taskCategory"><option>Personal</option><option>Study</option><option>Work</option><option>Health</option><option>Project</option></select>
+      <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancelDialog">Cancel</button><button class="primary-btn" type="submit">Save task</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
